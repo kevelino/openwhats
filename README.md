@@ -13,8 +13,10 @@ A simple, lightweight, and unofficial WhatsApp desktop wrapper for Linux built w
 - **Window State Keeper**: Remembers your window size and position between sessions.
 - **Bypass Blocks**: Utilizes a custom User-Agent to bypass WhatsApp Web's browser restrictions.
 - **Privacy Blur**: Blurs WhatsApp Web when the app window loses focus.
-- **Tray Menu**: Provides quick access to show OpenWhats or quit the app.
+- **Tray Menu**: Provides quick access to show OpenWhats, settings, downloads, or quit the app.
 - **Auto Updates**: Checks for published updates with `electron-updater`.
+- **App Lock**: Optional passcode lock (enable from Settings) that covers the window on hide/idle/start.
+- **Downloads Manager**: Tracks downloads and sorts them into per-chat folders under `~/WhatsApp_Media`.
 
 ## Installation
 
@@ -35,6 +37,13 @@ sudo snap install openwhats_2.0.0_amd64.snap --dangerous
 ```bash
 chmod +x OpenWhats-2.0.0.AppImage
 ./OpenWhats-2.0.0.AppImage
+```
+
+### RPM Package (.rpm) (Fedora / RHEL / openSUSE)
+```bash
+sudo rpm -i openwhats-2.0.0.x86_64.rpm
+# or
+sudo dnf install ./openwhats-2.0.0.x86_64.rpm
 ```
 
 ## Development
@@ -69,12 +78,15 @@ This will create the executables in the `dist` directory.
 
 ## Publishing a Release
 
-To publish a release to GitHub, ensure you have exported your GitHub Personal Access Token:
+`npm run release` builds the AppImage, Debian (`.deb`), and RPM (`.rpm`) packages locally without uploading them. To publish a release, update the version in `package.json` (and `package-lock.json`), commit and push the changes to `kevelino/openwhats`, then push the matching tag to that repository:
 
 ```bash
-export GH_TOKEN="your_personal_access_token"
-npm run release
+git tag v2.2.0
+git push <remote-pointing-to-kevelino-openwhats> HEAD
+git push <remote-pointing-to-kevelino-openwhats> v2.2.0
 ```
+
+GitHub Actions checks that the pushed tag matches the version in `package.json`, then publishes those three packages to GitHub Releases using its `GITHUB_TOKEN`. No personal access token or local upload is needed. Snap Store publishing remains a separate manual process.
 
 ## License
 
