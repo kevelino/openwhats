@@ -78,12 +78,15 @@ This will create the executables in the `dist` directory.
 
 ## Publishing a Release
 
-To publish a release to GitHub, ensure you have exported your GitHub Personal Access Token:
+`npm run release` builds the AppImage, Debian (`.deb`), and RPM (`.rpm`) packages locally without uploading them. To publish a release, update the version in `package.json` (and `package-lock.json`), commit and push the changes to `kevelino/openwhats`, then push the matching tag to that repository:
 
 ```bash
-export GH_TOKEN="your_personal_access_token"
-npm run release
+git tag v2.2.0
+git push <remote-pointing-to-kevelino-openwhats> HEAD
+git push <remote-pointing-to-kevelino-openwhats> v2.2.0
 ```
+
+GitHub Actions checks that the pushed tag matches the version in `package.json`, then publishes those three packages to GitHub Releases using its `GITHUB_TOKEN`. No personal access token or local upload is needed. Snap Store publishing remains a separate manual process.
 
 ## License
 
