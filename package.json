@@ -15,6 +15,7 @@
     "appId": "io.github.kevelino.openwhats",
     "productName": "OpenWhats",
     "linux": {
+      "artifactName": "${name}_${version}_${arch}.${ext}",
       "icon": "build/icons/icon_512x512.png",
       "syncDesktopName": true,
       "target": [

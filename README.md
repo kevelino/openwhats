@@ -24,26 +24,30 @@ Go to the [Releases](https://github.com/kevelino/openwhats/releases) page and do
 
 ### Debian / Ubuntu / Linux Mint (.deb)
 ```bash
-sudo dpkg -i openwhats_2.0.0_amd64.deb
+VERSION=VERSION_NUMBER # Replace with the version shown on the release page
+sudo dpkg -i "openwhats_${VERSION}_amd64.deb"
 sudo apt-get install -f # To resolve any missing dependencies
 ```
 
 ### Snap Package (.snap)
 ```bash
-sudo snap install openwhats_2.0.0_amd64.snap --dangerous
+VERSION=VERSION_NUMBER # Replace with the version shown on the release page
+sudo snap install "openwhats_${VERSION}_amd64.snap" --dangerous
 ```
 
 ### Universal AppImage (.AppImage)
 ```bash
-chmod +x OpenWhats-2.0.0.AppImage
-./OpenWhats-2.0.0.AppImage
+VERSION=VERSION_NUMBER # Replace with the version shown on the release page
+chmod +x "openwhats_${VERSION}_x86_64.AppImage"
+"./openwhats_${VERSION}_x86_64.AppImage"
 ```
 
 ### RPM Package (.rpm) (Fedora / RHEL / openSUSE)
 ```bash
-sudo rpm -i openwhats-2.0.0.x86_64.rpm
+VERSION=VERSION_NUMBER # Replace with the version shown on the release page
+sudo rpm -i "openwhats_${VERSION}_x86_64.rpm"
 # or
-sudo dnf install ./openwhats-2.0.0.x86_64.rpm
+sudo dnf install "./openwhats_${VERSION}_x86_64.rpm"
 ```
 
 ## Development
@@ -78,12 +82,12 @@ This will create the executables in the `dist` directory.
 
 ## Publishing a Release
 
-`npm run release` builds the AppImage, Debian (`.deb`), and RPM (`.rpm`) packages locally without uploading them. To publish a release, update the version in `package.json` (and `package-lock.json`), commit and push the changes to `kevelino/openwhats`, then push the matching tag to that repository:
+`npm run release` builds the AppImage, Debian (`.deb`), and RPM (`.rpm`) packages locally without uploading them. To publish a release, update the version in `package.json` and synchronize `package-lock.json`, commit and push the changes to `kevelino/openwhats`, then create and push a tag matching the package version:
 
 ```bash
-git tag v2.2.0
+git tag v<version>
 git push <remote-pointing-to-kevelino-openwhats> HEAD
-git push <remote-pointing-to-kevelino-openwhats> v2.2.0
+git push <remote-pointing-to-kevelino-openwhats> v<version>
 ```
 
 GitHub Actions checks that the pushed tag matches the version in `package.json`, then publishes those three packages to GitHub Releases using its `GITHUB_TOKEN`. No personal access token or local upload is needed. Snap Store publishing remains a separate manual process.
